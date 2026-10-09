@@ -22,6 +22,9 @@ import net.minecraft.world.phys.Vec3;
 public class CSScenes {
     public static void CoalGenPonder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("coalgeneratorponder", "Generating Power with Coal Generator");
+        BlockPos CoalGen = util.grid().at(3, 2, 2);
+        BlockPos Cable = util.grid().at(3, 0, 1);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 3);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -29,8 +32,6 @@ public class CSScenes {
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos CoalGen = util.grid().at(3, 2, 2);
-        BlockPos Cable = util.grid().at(3, 0, 1);
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
@@ -42,6 +43,7 @@ public class CSScenes {
         scene.idle(100);
         scene.rotateCameraY(160);
         scene.idle(40);
+
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
                 .text("When Coal is in the machine place Cables on the back and they will transfer power to machines.")
@@ -52,6 +54,9 @@ public class CSScenes {
     }
     public static void DieselGenPonder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("dieselgeneratorponder", "Generating Power with Diesel Generator");
+        BlockPos RadioGen = util.grid().at(3, 2, 2);
+        BlockPos Cable = util.grid().at(3, 0, 1);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 3);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -59,8 +64,7 @@ public class CSScenes {
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos RadioGen = util.grid().at(3, 2, 2);
-        BlockPos Cable = util.grid().at(3, 0, 1);
+
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
@@ -72,6 +76,7 @@ public class CSScenes {
         scene.idle(100);
         scene.rotateCameraY(160);
         scene.idle(40);
+
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
                 .text("When a diesel bucket is in the machine place Cables on the back and they will transfer power to machines.")
@@ -82,6 +87,9 @@ public class CSScenes {
     }
     public static void RadioactiveGenPonder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("radioactivegeneratorponder", "Generating Power with Coal Generator");
+        BlockPos RadioGen = util.grid().at(3, 2, 2);
+        BlockPos Cable = util.grid().at(3, 0, 1);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 3);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -89,8 +97,6 @@ public class CSScenes {
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos RadioGen = util.grid().at(3, 2, 2);
-        BlockPos Cable = util.grid().at(3, 0, 1);
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
@@ -109,6 +115,7 @@ public class CSScenes {
 
         scene.rotateCameraY(160);
         scene.idle(40);
+
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
                 .text("When a Uranium ingot or block is in the machine place Cables on the back and they will transfer power to machines.")
@@ -118,6 +125,9 @@ public class CSScenes {
     }
     public static void solarpanelponder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("solarpanelponder", "Generating Power with a Solar panel.");
+        BlockPos Solarpanel = util.grid().at(3, 2, 2);
+        BlockPos Cable = util.grid().at(3, 0, 1);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 3);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -125,8 +135,6 @@ public class CSScenes {
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos Solarpanel = util.grid().at(3, 2, 2);
-        BlockPos Cable = util.grid().at(3, 0, 1);
 
         scene.overlay().showText(120)
                 .colored(PonderPalette.BLUE)
@@ -144,6 +152,7 @@ public class CSScenes {
         scene.idle(60);
         scene.rotateCameraY(160);
         scene.idle(40);
+
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
                 .text("When the Solar Panel is generating power place Cables on the back and they will transfer power to machines.")
@@ -153,6 +162,10 @@ public class CSScenes {
     }
     public static void WaterPumpPonder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("waterpumpponder", "Using the Water Pump");
+        BlockPos Pump = util.grid().at(3, 2, 3);
+        BlockPos CoalGen = util.grid().at(3, 0, 0);
+        BlockPos Pipe = util.grid().at(3, 2, 4);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 7);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -161,9 +174,6 @@ public class CSScenes {
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos Pump = util.grid().at(3, 2, 3);
-        BlockPos CoalGen = util.grid().at(3, 0, 0);
-        BlockPos Pipe = util.grid().at(3, 2, 4);
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
@@ -187,9 +197,11 @@ public class CSScenes {
                 .text("The water pump should start pumping water.")
                 .pointAt(Pump.getCenter())
                 .attachKeyFrame();
+
         scene.idle(100);
         scene.rotateCameraY(160);
         scene.idle(20);
+
         scene.overlay().showText(120)
                 .colored(PonderPalette.BLUE)
                 .text("Attach any tier pipe to the Water pump and it will pump it into the pipe and into a attached machine.")
@@ -257,6 +269,8 @@ scene.idle(140);
     }
     public static void CablePonder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("cableponder", "Transfering Power with Cables");
+        BlockPos Cable = util.grid().at(3, 3, 1);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 3);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -264,7 +278,6 @@ scene.idle(140);
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos Cable = util.grid().at(3, 3, 1);
 
         scene.overlay().showText(80)
                 .colored(PonderPalette.BLUE)
@@ -276,13 +289,15 @@ scene.idle(140);
     }
     public static void PumpjackPonder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("pumpjackponder", "Using the Pumpjack");
+        BlockPos Pumpjack = util.grid().at(3, 0, 3);
+        BlockPos CoalGen = util.grid().at(3, 0, 0);
+
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 5);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
         scene.world().showSection(util.select().layer(1), Direction.DOWN);
         scene.idle(40);
-        BlockPos Pumpjack = util.grid().at(3, 0, 3);
-        BlockPos CoalGen = util.grid().at(3, 0, 0);
 
         scene.overlay().showText(80)
                 .colored(PonderPalette.BLUE)
@@ -297,9 +312,11 @@ scene.idle(140);
                 .text("you can find oil using the oil finder.")
                 .pointAt(Pumpjack.getCenter())
                 .attachKeyFrame();
+
         scene.idle(90);
         scene.rotateCameraY(120);
         scene.idle(40);
+
         scene.overlay().showText(70)
                 .colored(PonderPalette.GREEN)
                 .text("The Pumpjack needs a power source to work.")
@@ -309,6 +326,9 @@ scene.idle(140);
     }
     public static void Pipeponder(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("pipeponder", "Using the pipes");
+        BlockPos Pipe = util.grid().at(3, 3, 1);
+        BlockPos Waterseperator = util.grid().at(3, 2, 0);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 5);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -317,8 +337,6 @@ scene.idle(140);
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos Pipe = util.grid().at(3, 3, 1);
-        BlockPos Waterseperator = util.grid().at(3, 2, 0);
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
@@ -337,6 +355,8 @@ scene.idle(140);
     }
     public static void Fluidtanks(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("fluidtankponder", "Using the fluid tanks");
+        BlockPos fluid_tank = util.grid().at(2, 1, 3);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 4);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -345,7 +365,6 @@ scene.idle(140);
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos fluid_tank = util.grid().at(2, 1, 3);
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
@@ -354,6 +373,7 @@ scene.idle(140);
                 .attachKeyFrame();
 
         scene.idle(120);
+
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
                 .text("The fluid tank canstore fluids inside.")
@@ -371,6 +391,8 @@ scene.idle(140);
     }
     public static void powerbankponderstore(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("powerbankponderstore", "Store energy in the power bank.");
+        BlockPos Powerbank = util.grid().at(3, 2, 0);
+
         scene.showBasePlate();
         scene.configureBasePlate(0, 0, 3);
         scene.world().showSection(util.select().layer(0), Direction.DOWN);
@@ -378,8 +400,6 @@ scene.idle(140);
         scene.idle(10);
         scene.rotateCameraY(120);
         scene.idle(40);
-        BlockPos CoalGen = util.grid().at(3, 2, 2);
-        BlockPos Powerbank = util.grid().at(3, 2, 0);
 
         scene.overlay().showText(100)
                 .colored(PonderPalette.BLUE)
